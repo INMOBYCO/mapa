@@ -52,7 +52,8 @@ summary{cursor:pointer;font-weight:600;color:var(--c)}
   <p style="margin-top:6px"><b>Norma:</b> tratamiento urbanístico predominante del POT 2014 (vigente hasta el 9 de julio de 2027). El proyecto de revisión del POT aún no es norma.</p>
   <p style="margin-top:6px">Valores del suelo: catastrales, no precios de venta. Distancias desde el centro aproximado del barrio.</p>
   <p style="margin-top:6px">Este mapa no es un estudio de viabilidad de ningún predio, no constituye oferta ni recomendación de inversión. Cada lote necesita concepto de norma y de curaduría.</p>
-  <p style="margin-top:6px">Datos: IDESC, Alcaldía de Santiago de Cali (CC BY-SA 4.0); Metro Cali (nov. 2026). Datos derivados bajo CC BY-SA 4.0. Elaboración: INMOBY, diciembre de 2026.</p></details>
+  <p style="margin-top:6px">Datos: IDESC, Alcaldía de Santiago de Cali (CC BY-SA 4.0); Metro Cali (nov. 2026). Datos derivados bajo CC BY-SA 4.0. Elaboración: INMOBY, diciembre de 2026.</p>
+  <p style="margin-top:6px">Cookies: el píxel de Meta solo se activa si lo aceptas. <a href="#" onclick="inmobyCookies();return false" style="color:var(--p)">Cambiar preferencias de cookies</a>.</p></details>
   <a class="cta hide" href="https://www.instagram.com/inmoby.co/" target="_blank" rel="noopener">Síguenos en Instagram · @inmoby.co</a>
 </div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -97,6 +98,19 @@ layer.eachLayer(l=>{const n=l.feature.properties.barnombre;byName[n.toLowerCase(
 document.getElementById('q').addEventListener('change',ev=>{const l=byName[ev.target.value.trim().toLowerCase()];if(l){map.fitBounds(l.getBounds(),{maxZoom:15});l.openPopup();}});
 const pn=document.getElementById('panel');document.getElementById('toggle').onclick=e=>{pn.classList.toggle('min');e.target.textContent=pn.classList.contains('min')?'ver más':'ocultar';};
 if(mob){pn.classList.add('min');document.getElementById('toggle').textContent='ver más';}
+</script>
+<div id="ck" role="dialog" aria-label="Aviso de cookies" style="display:none;position:fixed;z-index:2000;left:12px;right:12px;bottom:12px;margin:auto;max-width:560px;background:#fff;border-radius:14px;box-shadow:0 8px 30px rgba(47,50,56,.25);padding:14px 16px;font:13px/1.45 Inter,sans-serif;color:#2F3238">
+<p>Usamos cookies de medición de Meta, solo si las aceptas, para saber qué publicaciones de INMOBY traen visitas al mapa. Meta recibe datos técnicos (página, IP, navegador) y puede tratarlos fuera de Colombia. Rechazarlas no cambia el mapa.</p>
+<div style="display:flex;gap:8px;justify-content:flex-end;margin-top:10px"><button id="ckNo" style="border:1px solid #DDD6E6;background:#fff;border-radius:999px;padding:8px 14px;font:600 12px Inter;color:#2F3238;cursor:pointer">Solo necesarias</button><button id="ckSi" style="border:0;background:#612D8A;border-radius:999px;padding:8px 14px;font:600 12px Inter;color:#fff;cursor:pointer">Aceptar</button></div></div>
+<script>
+(function(){var K='inmoby_cookies_v1',ID='1547611813844989',b=document.getElementById('ck');
+function get(){try{return localStorage.getItem(K)}catch(e){return null}}
+function set(v){try{localStorage.setItem(K,v)}catch(e){}}
+function load(){if(window.fbq)return;!function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');fbq('init',ID);fbq('track','PageView');}
+function decide(v){set(v);b.style.display='none';if(v==='si')load();else if(window.fbq)fbq('consent','revoke');}
+document.getElementById('ckSi').onclick=function(){decide('si')};document.getElementById('ckNo').onclick=function(){decide('no')};
+window.inmobyCookies=function(){b.style.display='block'};
+var c=get();if(c==='si')load();else if(!c)b.style.display='block';})();
 </script>
 </body>
 </html>
